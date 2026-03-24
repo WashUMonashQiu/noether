@@ -2,6 +2,6 @@
 
 from typing import Union
 
-from .callback_config import SurfaceVolumeEvaluationMetricsCallbackConfig
+from .callback_config import QueryBasedInferenceMetricsCallbackConfig, SurfaceVolumeEvaluationMetricsCallbackConfig
 
-TutorialCallbacksConfig = Union[SurfaceVolumeEvaluationMetricsCallbackConfig]
+TutorialCallbacksConfig = Union[SurfaceVolumeEvaluationMetricsCallbackConfig, QueryBasedInferenceMetricsCallbackConfig]

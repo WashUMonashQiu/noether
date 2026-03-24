@@ -43,3 +43,12 @@
   # model_paths:
   #    - low_level_blocks
   #    - high_level_blocks
+- kind: tutorial.callbacks.QueryBasedInferenceMetricsCallback
+  batch_size: 1
+  every_n_epochs: 1
+  dataset_key: query_based_test
+  name: QueryBasedInferenceMetricsCallback
+  num_volume_anchors: 4096
+  num_surface_anchors: 8192
+  num_volume_query_points: 16384
+  num_surface_query_points: 32768

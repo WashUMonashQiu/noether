@@ -35,3 +35,15 @@ class SurfaceVolumeEvaluationMetricsCallbackConfig(PeriodicDataIteratorCallbackC
             if not self.chunk_properties:
                 raise ValueError("chunk_properties must be specified when chunked_inference is True")
         return self
+
+
+class QueryBasedInferenceMetricsCallbackConfig(PeriodicDataIteratorCallbackConfig):
+    name: Literal["QueryBasedInferenceMetricsCallback"] = "QueryBasedInferenceMetricsCallback"
+
+    """List of properties in the dataset to be chunked use for chunked. Some properties don't need to be chunked."""
+    batch_size: int = Field(1)
+    """Batch size for evaluation. Currently only batch_size=1 is supported."""
+    num_volume_anchors: int = Field(..., ge=1)
+    num_surface_anchors: int = Field(..., ge=1)
+    num_volume_query_points: int = Field(..., ge=1)
+    num_surface_query_points: int = Field(..., ge=1)
