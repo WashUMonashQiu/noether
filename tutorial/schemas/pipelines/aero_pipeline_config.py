@@ -1,6 +1,6 @@
 #  Copyright © 2025 Emmi AI GmbH. All rights reserved.
 
-from noether.core.schemas.dataset import AeroDataSpecs, PipelineConfig
+from noether.core.schemas.dataset import ModelDataSpecs, PipelineConfig
 from noether.core.schemas.statistics import AeroStatsSchema
 
 
@@ -31,5 +31,5 @@ class AeroCFDPipelineConfig(PipelineConfig):
     """Number of surface anchor points to sample for AB-UPT. Defaults to 0."""
     seed: int | None = None
     """Random seed for for processes that involve sampling (e.g., point sampling). Defaults to None."""
-    data_specs: AeroDataSpecs
+    data_specs: ModelDataSpecs
     """Data specifications for the pipeline."""
