@@ -52,19 +52,15 @@ DATASET_STATS = {
 }
 DATA_SPECS = {
     "position_dim": 3,
-    "surface_feature_dim": {
-        "surface_sdf": 1,
-        "surface_normals": 3,
-    },
-    "volume_feature_dim": {
-        "volume_sdf": 1,
-        "volume_normals": 3,
-    },
-    "surface_output_dims": {
-        "pressure": 1,
-    },
-    "volume_output_dims": {
-        "velocity": 3,
+    "domains": {
+        "surface": {
+            "output_dims": {"pressure": 1},
+            "feature_dim": {"surface_sdf": 1, "surface_normals": 3},
+        },
+        "volume": {
+            "output_dims": {"velocity": 3},
+            "feature_dim": {"volume_sdf": 1, "volume_normals": 3},
+        },
     },
 }
 
