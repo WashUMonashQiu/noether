@@ -15,9 +15,9 @@ from noether.core.schemas.callbacks import (
     OfflineLossCallbackConfig,
 )
 from noether.core.schemas.dataset import (
-    AeroDataSpecs,
     DatasetBaseConfig,
     DatasetWrappers,
+    ModelDataSpecs,
     RepeatWrapperConfig,
     StandardDatasetConfig,
 )
@@ -52,19 +52,15 @@ DATASET_STATS = {
 }
 DATA_SPECS = {
     "position_dim": 3,
-    "surface_feature_dim": {
-        "surface_sdf": 1,
-        "surface_normals": 3,
-    },
-    "volume_feature_dim": {
-        "volume_sdf": 1,
-        "volume_normals": 3,
-    },
-    "surface_output_dims": {
-        "pressure": 1,
-    },
-    "volume_output_dims": {
-        "velocity": 3,
+    "domains": {
+        "surface": {
+            "output_dims": {"pressure": 1},
+            "feature_dim": {"surface_sdf": 1, "surface_normals": 3},
+        },
+        "volume": {
+            "output_dims": {"velocity": 3},
+            "feature_dim": {"volume_sdf": 1, "volume_normals": 3},
+        },
     },
 }
 
@@ -73,14 +69,14 @@ def build_stats() -> AeroStatsSchema:
     return AeroStatsSchema(**DATASET_STATS)
 
 
-def build_specs() -> AeroDataSpecs:
-    return AeroDataSpecs(**DATA_SPECS)
+def build_specs() -> ModelDataSpecs:
+    return ModelDataSpecs(**DATA_SPECS)
 
 
 def build_dataset_config(
     mode: Literal["train", "test"],
     dataset_root: str,
-    data_specs: dict[str, Any] | AeroDataSpecs,
+    data_specs: dict[str, Any] | ModelDataSpecs,
     dataset_statistics: dict[str, Sequence[float]],
     dataset_normalizer: dict[str, list[AnyNormalizer]],
     dataset_wrappers: list[DatasetWrappers] | None = None,
@@ -98,7 +94,7 @@ def build_dataset_config(
             sample_query_points=False,
             use_physics_features=False,
             dataset_statistics=AeroStatsSchema(**dataset_statistics),
-            data_specs=data_specs if isinstance(data_specs, AeroDataSpecs) else AeroDataSpecs(**data_specs),
+            data_specs=data_specs if isinstance(data_specs, ModelDataSpecs) else ModelDataSpecs(**data_specs),
         ),
         split=mode,
         dataset_normalizers=dataset_normalizer,
@@ -152,7 +148,7 @@ def build_dataset_normalizer() -> dict[str, list[AnyNormalizer]]:
 
 
 def build_model_config(
-    data_specs: AeroDataSpecs,
+    data_specs: ModelDataSpecs,
     model_forward_properties: list[str],
 ) -> UPTConfig:
     model_config = UPTConfig(
